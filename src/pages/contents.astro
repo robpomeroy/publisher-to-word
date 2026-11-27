@@ -322,6 +322,11 @@ const TOPIC_INDEX = [
       const fallbackInput = document.getElementById("search-input-field") as HTMLInputElement | null;
       const pendingQuery = fallbackInput ? fallbackInput.value : "";
 
+      const fallbackForm = container.querySelector(".search-fallback-form");
+      if (fallbackForm) {
+        fallbackForm.remove();
+      }
+
       new win.PagefindUI({
         element: "#search",
         showSubResults: true,
@@ -421,6 +426,10 @@ const TOPIC_INDEX = [
 
   .search-fallback-form {
     inline-size: 100%;
+  }
+
+  :global(#search:has(.pagefind-ui)) .search-fallback-form {
+    display: none;
   }
 
   .search-input-wrapper {
