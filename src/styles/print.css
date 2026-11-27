@@ -14,6 +14,10 @@
   .btn,
   .print-btn,
   .print-action-btn,
+  pagefind-modal,
+  pagefind-modal-trigger,
+  pagefind-config,
+  .search-section,
   [popover] {
     display: none !important;
   }

@@ -245,3 +245,32 @@ details.disclosure:not([open])::details-content {
   }
 }
 
+/* Pagefind Component UI (Calm Stationery Theming) */
+:root {
+  --pf-font: var(--font-sans);
+  --pf-text: var(--ink-primary);
+  --pf-text-secondary: var(--ink-secondary);
+  --pf-text-muted: var(--ink-muted);
+  --pf-background: var(--surface-card);
+  --pf-border: var(--border-ui);
+  --pf-border-focus: var(--border-focus);
+  --pf-outline-focus: var(--border-focus);
+  --pf-hover: var(--surface-subtle);
+  --pf-mark: var(--ink-primary);
+  --pf-border-radius: var(--radius-md);
+  --pf-input-height: var(--target-min-size);
+}
+
+@media (forced-colors: active) {
+  :root {
+    --pf-background: Canvas;
+    --pf-text: CanvasText;
+    --pf-text-secondary: CanvasText;
+    --pf-text-muted: GrayText;
+    --pf-border: ButtonText;
+    --pf-border-focus: Highlight;
+    --pf-outline-focus: Highlight;
+    --pf-hover: Highlight;
+  }
+}
+
