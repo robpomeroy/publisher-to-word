@@ -14,6 +14,7 @@ const { prev, next } = getAdjacentLessons(currentSlug, authored);
 <nav
   class="prev-next-nav"
   aria-label="Adjacent lessons"
+  data-pagefind-ignore
   data-prev-url={prev && prev.isAvailable ? `/lessons/${prev.slug}` : undefined}
   data-next-url={next && next.isAvailable ? `/lessons/${next.slug}` : undefined}
 >

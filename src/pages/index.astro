@@ -8,7 +8,7 @@ const curriculum = getCurriculum(authored);
 ---
 
 <BaseLayout title="Home">
-  <main id="content" tabindex="-1">
+  <main id="content" tabindex="-1" data-pagefind-body>
     <!-- Hero Section -->
     <section class="hero-section">
       <div class="hero-inner">
@@ -121,7 +121,7 @@ const curriculum = getCurriculum(authored);
               <h3 class="rule-title">Every Object Has an Anchor</h3>
             </div>
             <p class="rule-desc">
-              Floating pictures and text boxes don't float freely in thin air; they attach to a specific paragraph. If that paragraph moves downstream, your object travels with it.
+              Floating pictures and text boxes don't float freely in thin air; they attach to a specific paragraph. When set to 'Move with text', your object travels as that paragraph moves; even when fixed on the page, an object can never leave its anchor paragraph's page.
             </p>
             <div class="rule-action">
               <a href="/lessons/04-text-wrapping" class="btn btn-secondary rule-btn">
