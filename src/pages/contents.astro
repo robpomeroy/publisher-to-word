@@ -2,6 +2,7 @@
 import BaseLayout from "../layouts/BaseLayout.astro";
 import { getCollection } from "astro:content";
 import { getCurriculum } from "../data/curriculum";
+import { TRANSLATOR_ENTRIES } from "../data/translator";
 
 const authored = await getCollection("lessons");
 const curriculum = getCurriculum(authored);
@@ -220,7 +221,7 @@ const TOPIC_INDEX = [
         </div>
         <div class="card tool-card">
           <h3 class="tool-title">Publisher → Word Translator</h3>
-          <p class="tool-desc">Instant cross-reference table translating 18 familiar Publisher concepts directly into modern Word equivalents.</p>
+          <p class="tool-desc">Instant cross-reference table translating {TRANSLATOR_ENTRIES.length} familiar Publisher concepts directly into modern Word equivalents.</p>
           <a href="/translator" class="btn btn-secondary">Open Translator →</a>
         </div>
         <div class="card tool-card">

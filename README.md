@@ -77,7 +77,7 @@ Visit `http://localhost:4321` in your browser. Astro provides instant hot module
 | `npm run quality` | **Mandatory Quality Gate:** Runs `check`, `lint`, `build`, `verify:dist`, and `verify:mwg` in sequence. |
 
 > **Testing Search in Local Development:**  
-> Pagefind indexes pre-rendered HTML in `dist/` and mirrors assets into `public/pagefind/` so search works in dev mode. When authoring or editing lessons under `npm run dev`, Astro hot-reloads pages in memory without rewriting `dist/`. To test search against recently updated content, run `npm run pagefind:refresh` (or `npm run build`).
+> Pagefind indexes pre-rendered HTML in `dist/` and mirrors assets into `public/pagefind/` so search works in dev mode. When authoring or editing lessons under `npm run dev`, Astro hot-reloads pages in memory without rewriting `dist/`. To test search against recently updated content, run `npm run pagefind:refresh`.
 
 > **Note on Windows / WSL Environments:**  
 > If working on Windows where repository directories reside on or traverse WSL UNC paths (e.g. `\\wsl.localhost\...`), `astro.config.mjs` sets `vite: { resolve: { preserveSymlinks: true } }` to ensure Rollup and Vite resolve paths smoothly without breaking symlink boundaries.

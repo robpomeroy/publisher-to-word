@@ -39,7 +39,7 @@ npm run pagefind:refresh
 Pagefind is a static search indexer that processes compiled HTML in `dist/` and copies search assets into `public/pagefind/` for local development availability.
 
 While `npm run dev` hot-reloads page templates dynamically in memory, it does not regenerate static HTML in `dist/`. If you edit content or author a new lesson and wish to test search queries against your changes:
-1. Run `npm run pagefind:refresh` (or `npm run build`).
+1. Run `npm run pagefind:refresh`.
 2. Search in your active `npm run dev` browser tab will immediately find the updated content.
 
 > **Cross-Platform Note (Windows / WSL):**  

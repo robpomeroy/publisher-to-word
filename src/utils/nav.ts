@@ -127,7 +127,23 @@ export function shouldHandleArrowNav(
     return true;
   }
 
-  const el = target as { tagName?: string; getAttribute?: (attr: string) => string | null; isContentEditable?: boolean };
+  const el = target as {
+    tagName?: string;
+    getAttribute?: (attr: string) => string | null;
+    isContentEditable?: boolean;
+    closest?: (selector: string) => unknown;
+  };
+
+  // If focus is inside a Pagefind modal, do not intercept arrow keys
+  if (typeof el.closest === 'function' && el.closest('pagefind-modal')) {
+    return false;
+  }
+
+  // Also prevent navigation if any Pagefind modal is currently open
+  if (typeof document !== 'undefined' && document.querySelector('pagefind-modal[open]')) {
+    return false;
+  }
+
   if (typeof el.tagName === 'string') {
     const tag = el.tagName.toUpperCase();
     if (['INPUT', 'TEXTAREA', 'SELECT', 'OPTION', 'BUTTON'].includes(tag)) {

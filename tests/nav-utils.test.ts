@@ -222,6 +222,21 @@ describe('Navigation Utilities (src/utils/nav.ts)', () => {
       expect(shouldHandleArrowNav(event, { getAttribute: (attr: string) => attr === 'role' ? 'slider' : null })).toBe(false);
       expect(shouldHandleArrowNav(event, { getAttribute: (attr: string) => attr === 'role' ? 'tab' : null })).toBe(false);
     });
+
+    it('blocks arrow navigation when focus is inside a pagefind-modal or modal is open', () => {
+      const event = { defaultPrevented: false, altKey: false, ctrlKey: false, metaKey: false, shiftKey: false };
+      expect(shouldHandleArrowNav(event, { closest: (selector: string) => selector === 'pagefind-modal' ? {} : null })).toBe(false);
+
+      const originalDoc = globalThis.document;
+      try {
+        (globalThis as unknown as { document: { querySelector: (sel: string) => unknown } }).document = {
+          querySelector: (sel: string) => sel === 'pagefind-modal[open]' ? {} : null,
+        };
+        expect(shouldHandleArrowNav(event, { tagName: 'DIV' })).toBe(false);
+      } finally {
+        (globalThis as unknown as { document: typeof originalDoc }).document = originalDoc;
+      }
+    });
   });
 
   describe('handleArrowNavKey', () => {

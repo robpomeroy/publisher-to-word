@@ -5,8 +5,8 @@
   "private": true,
   "scripts": {
     "dev": "astro dev",
-    "build": "astro build && npm run pagefind",
-    "pagefind": "pagefind --site dist && node -e \"fs.cpSync('dist/pagefind', 'public/pagefind', {recursive: true})\"",
+    "build": "astro build && pagefind --site dist",
+    "pagefind": "pagefind --site dist && node -e \"fs.rmSync('public/pagefind', {recursive: true, force: true}); fs.cpSync('dist/pagefind', 'public/pagefind', {recursive: true})\"",
     "pagefind:refresh": "astro build && npm run pagefind",
     "preview": "astro preview",
     "check": "astro check --minimumFailingSeverity hint",

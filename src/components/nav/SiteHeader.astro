@@ -42,12 +42,6 @@ const PRIMARY_LINKS_AFTER = [
     </a>
 
     <div class="header-actions">
-      <pagefind-modal-trigger
-        class="header-search-trigger"
-        placeholder="Search"
-        shortcut="mod+k"
-      ></pagefind-modal-trigger>
-
       <nav class="site-nav" aria-label="Primary">
         <button
           class="menu-button"
@@ -133,6 +127,12 @@ const PRIMARY_LINKS_AFTER = [
         })}
       </ul>
     </nav>
+
+    <pagefind-modal-trigger
+      class="header-search-trigger"
+      placeholder="Search"
+      shortcut="mod+k"
+    ></pagefind-modal-trigger>
     </div>
   </div>
 </header>
@@ -209,7 +209,7 @@ const PRIMARY_LINKS_AFTER = [
     white-space: nowrap;
   }
 
-  .site-header.is-wide .header-actions {
+  .site-header:not(.is-wide) .header-actions {
     flex-direction: row-reverse;
   }
 

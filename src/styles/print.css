@@ -74,7 +74,7 @@
   }
 
   /* Cheat Sheet Page Breaks & Tight Print Layout (Strict 1 Page per Sheet) */
-  @page {
+  @page cheat-sheet {
     size: a4 portrait;
     margin: 8mm 10mm;
   }
@@ -85,6 +85,7 @@
   }
 
   .cheat-sheet-page {
+    page: cheat-sheet;
     break-after: page;
     break-inside: avoid;
     padding: 0 !important;
