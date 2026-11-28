@@ -5,7 +5,9 @@
   "private": true,
   "scripts": {
     "dev": "astro dev",
-    "build": "astro build",
+    "build": "astro build && pagefind --site dist",
+    "pagefind": "pagefind --site dist && node -e \"fs.rmSync('public/pagefind', {recursive: true, force: true}); fs.cpSync('dist/pagefind', 'public/pagefind', {recursive: true})\"",
+    "pagefind:refresh": "astro build && npm run pagefind",
     "preview": "astro preview",
     "check": "astro check --minimumFailingSeverity hint",
     "lint:eslint": "eslint . --max-warnings 0",
@@ -36,6 +38,7 @@
     "jsdom": "^31.0.0",
     "linkedom": "^0.18.15",
     "modern-web-guidance": "^0.0.202",
+    "pagefind": "^1.6.0",
     "stylelint": "^18.0.0",
     "stylelint-config-html": "^2.0.0",
     "stylelint-config-standard": "^41.0.0",

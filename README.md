@@ -21,11 +21,12 @@ Microsoft Word thinks completely differently: it operates as a **river of text**
 | **Home** | `/` | Welcoming overview with interactive visual comparison of Publisher's canvas vs. Word's text stream. |
 | **Start Here** | `/start-here` | 5-minute orientation explaining the core mental shift and the 3 visual switches to turn on immediately in Word (Show/Hide `¶`, Ruler, Alignment Guides). |
 | **Lessons** | `/lessons` | The structured 4-module, 14-lesson curriculum taking learners from basic text flow to multi-column publishing. |
-| **Lesson 1** | `/lessons/01-how-text-flows` | The foundation: Understanding the river of text and why you should never press <kbd>Enter</kbd> 15 times to reach the next page. |
+| **Lesson 1** | `/lessons/01-how-text-flows` | The foundation: Understanding the river of text and why you should never press <kbd>Enter</kbd> multiple times to reach the next page. |
+| **Contents & Search** | `/contents` | Full-text static search powered by Pagefind, complete curriculum directory, and A–Z alphabetical topic index. |
 | **Translator** | `/translator` | Quick "Rosetta Stone" table translating familiar Publisher terms (*Scratch area*, *Picture Frame*, *Master Page*, *Nudge*) into their exact Word equivalent. |
 | **Rescue Guide** | `/rescue` | Symptom-first troubleshooting guide (*"My picture jumped onto the next page!"*, *"The Group button is greyed out!"*, *"My border gets chopped off when printing!"*). |
 | **Projects** | `/projects` | Guided mini-projects (e.g. 1-Page Event Flyer, 2-Column Newsletter) to practise layout skills from scratch. |
-| **Cheat Sheet** | `/cheat-sheet` | Clean 1-page desk reference card optimised for `@media print` to keep beside your keyboard. |
+| **Cheat Sheets** | `/cheat-sheet` | Clean 2-page desk reference cards optimised for `@media print` (1 A4 page per sheet) to keep beside your keyboard. |
 
 ---
 
@@ -65,13 +66,18 @@ Visit `http://localhost:4321` in your browser. Astro provides instant hot module
 | Command | Description |
 | :--- | :--- |
 | `npm run dev` | Starts the Astro development server at `http://localhost:4321`. |
-| `npm run build` | Compiles the production static website into `dist/`. |
+| `npm run build` | Compiles the production static website into `dist/` and indexes with Pagefind. |
+| `npm run pagefind` | Re-indexes `dist/` and copies search assets to `public/pagefind/`. |
+| `npm run pagefind:refresh` | Recompiles static HTML and refreshes the search index for local development. |
 | `npm run preview` | Serves the compiled `dist/` build locally for verification. |
 | `npm run check` | Runs Astro & TypeScript diagnostics across all components and MDX files. |
 | `npm run lint` | Runs both ESLint (`npm run lint:eslint`) and Stylelint (`npm run lint:stylelint`). |
 | `npm run verify:dist` | Audits compiled HTML in `dist/` for zero broken links, landmark hierarchy, and SVG/image accessibility. |
 | `npm run verify:mwg` | Runs Google's `modern-web-guidance` static analyzer against `src/`. |
 | `npm run quality` | **Mandatory Quality Gate:** Runs `check`, `lint`, `build`, `verify:dist`, and `verify:mwg` in sequence. |
+
+> **Testing Search in Local Development:**  
+> Pagefind indexes pre-rendered HTML in `dist/` and mirrors assets into `public/pagefind/` so search works in dev mode. When authoring or editing lessons under `npm run dev`, Astro hot-reloads pages in memory without rewriting `dist/`. To test search against recently updated content, run `npm run pagefind:refresh`.
 
 > **Note on Windows / WSL Environments:**  
 > If working on Windows where repository directories reside on or traverse WSL UNC paths (e.g. `\\wsl.localhost\...`), `astro.config.mjs` sets `vite: { resolve: { preserveSymlinks: true } }` to ensure Rollup and Vite resolve paths smoothly without breaking symlink boundaries.

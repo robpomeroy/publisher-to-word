@@ -4,6 +4,7 @@ findings/*
 dist/
 coverage/
 .astro/
+public/pagefind/
 
 # Dependencies
 node_modules/

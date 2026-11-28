@@ -41,7 +41,7 @@ const nextProject =
       </ol>
     </nav>
 
-    <main id="content" class="project-main" tabindex="-1">
+    <main id="content" class="project-main" tabindex="-1" data-pagefind-body>
       <article class="project-article">
         <header class="project-header">
           <div class="header-top-row">
@@ -93,7 +93,7 @@ const nextProject =
           <Content />
         </div>
 
-        <nav class="project-prev-next-nav" aria-label="Adjacent projects">
+        <nav class="project-prev-next-nav" aria-label="Adjacent projects" data-pagefind-ignore>
           <div class="nav-slot prev-slot">
             {prevProject ? (
               <a

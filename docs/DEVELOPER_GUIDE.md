@@ -29,7 +29,18 @@ npm run lint:stylelint
 
 # Run complete Quality Gate (Check + Lint + Build + Dist Audit + MWG Scan)
 npm run quality
+
+# Refresh search index after editing content in local development
+npm run pagefind:refresh
 ```
+
+### Testing Search in Local Development
+
+Pagefind is a static search indexer that processes compiled HTML in `dist/` and copies search assets into `public/pagefind/` for local development availability.
+
+While `npm run dev` hot-reloads page templates dynamically in memory, it does not regenerate static HTML in `dist/`. If you edit content or author a new lesson and wish to test search queries against your changes:
+1. Run `npm run pagefind:refresh`.
+2. Search in your active `npm run dev` browser tab will immediately find the updated content.
 
 > **Cross-Platform Note (Windows / WSL):**  
 > If you develop on Windows using WSL2, run `npm` commands directly inside the WSL Linux environment where native binaries reside. In `astro.config.mjs`, `preserveSymlinks: true` is configured to ensure paths crossing symlinks or UNC boundaries resolve cleanly.
@@ -258,7 +269,7 @@ import TryItCard from '../../components/teaching/TryItCard.astro';
 
 #### 4. `<GotchaBox>`
 ```mdx
-<GotchaBox title="Common Snag — The 15 Enters Trap" collapsible={false}>
+<GotchaBox title="Common Snag — The Multiple Enters Trap" collapsible={false}>
   <p>Never press Enter multiple times to push content onto the next page!</p>
 </GotchaBox>
 ```

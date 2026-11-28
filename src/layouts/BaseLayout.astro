@@ -32,15 +32,32 @@ const plausibleScriptUrl = resolvePlausibleScriptUrl(
     <meta name="description" content={description} />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <title>{title} | Publisher to Word Guide</title>
+    <link rel="stylesheet" href="/pagefind/pagefind-component-ui.css" />
+    <script is:inline src="/pagefind/pagefind-component-ui.js"></script>
     {plausibleScriptUrl && (
       <script is:inline async src={plausibleScriptUrl} data-plausible-analytics></script>
     )}
+    <slot name="head" />
   </head>
   <body>
     <a href="#content" class="skip-link visually-hidden">Skip to main content</a>
     <SiteHeader />
     <slot />
     <SiteFooter />
+
+    <pagefind-config lang="en-gb" excerpt-length="25"></pagefind-config>
+    <pagefind-modal reset-on-close>
+      <pagefind-modal-header>
+        <pagefind-input placeholder="Search lessons, sandboxes, translator, and rescue guide..."></pagefind-input>
+      </pagefind-modal-header>
+      <pagefind-modal-body>
+        <pagefind-summary></pagefind-summary>
+        <pagefind-results></pagefind-results>
+      </pagefind-modal-body>
+      <pagefind-modal-footer>
+        <pagefind-keyboard-hints></pagefind-keyboard-hints>
+      </pagefind-modal-footer>
+    </pagefind-modal>
 
     <script>
       import { initPrintTrigger, initPrintDetailsExpansion } from "../utils/print";
