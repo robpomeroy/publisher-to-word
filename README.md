@@ -66,13 +66,18 @@ Visit `http://localhost:4321` in your browser. Astro provides instant hot module
 | Command | Description |
 | :--- | :--- |
 | `npm run dev` | Starts the Astro development server at `http://localhost:4321`. |
-| `npm run build` | Compiles the production static website into `dist/`. |
+| `npm run build` | Compiles the production static website into `dist/` and indexes with Pagefind. |
+| `npm run pagefind` | Re-indexes `dist/` and copies search assets to `public/pagefind/`. |
+| `npm run pagefind:refresh` | Recompiles static HTML and refreshes the search index for local development. |
 | `npm run preview` | Serves the compiled `dist/` build locally for verification. |
 | `npm run check` | Runs Astro & TypeScript diagnostics across all components and MDX files. |
 | `npm run lint` | Runs both ESLint (`npm run lint:eslint`) and Stylelint (`npm run lint:stylelint`). |
 | `npm run verify:dist` | Audits compiled HTML in `dist/` for zero broken links, landmark hierarchy, and SVG/image accessibility. |
 | `npm run verify:mwg` | Runs Google's `modern-web-guidance` static analyzer against `src/`. |
 | `npm run quality` | **Mandatory Quality Gate:** Runs `check`, `lint`, `build`, `verify:dist`, and `verify:mwg` in sequence. |
+
+> **Testing Search in Local Development:**  
+> Pagefind indexes pre-rendered HTML in `dist/` and mirrors assets into `public/pagefind/` so search works in dev mode. When authoring or editing lessons under `npm run dev`, Astro hot-reloads pages in memory without rewriting `dist/`. To test search against recently updated content, run `npm run pagefind:refresh` (or `npm run build`).
 
 > **Note on Windows / WSL Environments:**  
 > If working on Windows where repository directories reside on or traverse WSL UNC paths (e.g. `\\wsl.localhost\...`), `astro.config.mjs` sets `vite: { resolve: { preserveSymlinks: true } }` to ensure Rollup and Vite resolve paths smoothly without breaking symlink boundaries.
