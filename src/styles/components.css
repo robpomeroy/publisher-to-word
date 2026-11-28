@@ -246,6 +246,11 @@ details.disclosure:not([open])::details-content {
 }
 
 /* Pagefind Component UI (Calm Stationery Theming) */
+pagefind-modal:not(:defined),
+pagefind-modal > :not(dialog) {
+  display: none !important;
+}
+
 :root {
   --pf-font: var(--font-sans);
   --pf-text: var(--ink-primary);
