@@ -259,6 +259,18 @@ const PRIMARY_LINKS_AFTER = [
     border-radius: var(--radius-sm);
   }
 
+  @media (max-width: 34rem) {
+    .header-search-trigger :global(.pf-trigger-btn) {
+      justify-content: center;
+      padding: var(--space-2);
+    }
+
+    .header-search-trigger :global(.pf-trigger-text),
+    .header-search-trigger :global(.pf-trigger-shortcut) {
+      display: none;
+    }
+  }
+
   @media (forced-colors: active) {
     .header-search-trigger :global(.pf-trigger-btn) {
       border: 1px solid ButtonText !important;
