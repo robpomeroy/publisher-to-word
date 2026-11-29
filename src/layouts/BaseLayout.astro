@@ -33,7 +33,7 @@ const plausibleScriptUrl = resolvePlausibleScriptUrl(
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <title>{title} | Publisher to Word Guide</title>
     <link rel="stylesheet" href="/pagefind/pagefind-component-ui.css" />
-    <script is:inline src="/pagefind/pagefind-component-ui.js"></script>
+    <script is:inline defer src="/pagefind/pagefind-component-ui.js"></script>
     {plausibleScriptUrl && (
       <script is:inline async src={plausibleScriptUrl} data-plausible-analytics></script>
     )}
